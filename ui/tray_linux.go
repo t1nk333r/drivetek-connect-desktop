@@ -55,7 +55,7 @@ func startLinuxTray() {
 	startShellBridge()
 
 	item, err := sni.New(sni.Options{
-		ID:    "pangolin-client",
+		ID:    "drivetek-connect",
 		Title: config.AppName,
 		Activate: func(x, y int) {
 			logger.Debug("Tray: activate at %d,%d", x, y)
@@ -72,12 +72,12 @@ func startLinuxTray() {
 		// click and only activates on a double click, so it can open the
 		// popup too.
 		Menu: []sni.MenuItem{
-			{Label: "Open Pangolin", OnClick: func() {
+			{Label: "Open Drivetek Connect", OnClick: func() {
 				if trayWindow != nil && !trayWindow.IsVisible() {
 					showTrayPopup()
 				}
 			}},
-			{Label: "Quit Pangolin", OnClick: func() {
+			{Label: "Quit Drivetek Connect", OnClick: func() {
 				hideTrayPopup()
 				quit()
 			}},
@@ -96,7 +96,7 @@ func startLinuxTray() {
 	// Without a tray there is no way to open Pangolin, so open Settings.
 	time.Sleep(trayHostWait)
 	if !shellExtensionActive() && (item == nil || !item.HostAvailable()) {
-		logger.Error("No system tray found; opening Settings instead. On GNOME, enable the Pangolin extension.")
+		logger.Error("No system tray found; opening Settings instead. On GNOME, enable the Drivetek Connect extension.")
 		showSettingsWindow(settingsTabGeneral, nil)
 	}
 }
@@ -274,7 +274,7 @@ func trayFrameInsets(scale float32) frameInsets { return frameInsets{} }
 
 // appIconPNG is the application icon as PNG, for window icons.
 func appIconPNG() []byte {
-	data, err := icoToPNG(icons.Orange, 256)
+	data, err := icoToPNG(icons.Teal, 256)
 	if err != nil {
 		logger.Error("Failed to convert app icon: %v", err)
 		return nil
